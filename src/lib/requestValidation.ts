@@ -110,7 +110,7 @@ export function validateBookingRequest(
     return {
       available: false,
       reasonCode: 'TOO_LONG',
-      message: `Duration of ${input.durationMinutes} minutes is too long. The maximum is ${MAX_DURATION} minutes; enter a duration from 1 to ${MAX_DURATION}.`,
+      message: 'Booking duration cannot exceed 120 minutes.',
     };
   }
 

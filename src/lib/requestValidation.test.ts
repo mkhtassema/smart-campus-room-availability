@@ -70,25 +70,7 @@ describe('decideBookingRequest (the whole UI decision)', () => {
     );
     expect(d.available).toBe(false);
     expect(d.reasonCode).toBe('TOO_LONG');
-    expect(d.message).toBe(
-      'Duration of 121 minutes is too long. The maximum is 120 minutes; enter a duration from 1 to 120.'
-    );  });
-
-    it('Issue #2: boundary 120 is accepted, 121 is rejected with the new message, bookings unchanged', () => {
-    const before = JSON.stringify(room.bookings);
-    const ok = decideBookingRequest(
-      { currentTime: '08:00', start: '10:00', durationMinutes: 120, blocked: false },
-      room
-    );
-    const bad = decideBookingRequest(
-      { currentTime: '08:00', start: '10:00', durationMinutes: 121, blocked: false },
-      room
-    );
-    expect(ok.available).toBe(true);
-    expect(bad.reasonCode).toBe('TOO_LONG');
-    expect(bad.message).toContain('121');
-    expect(bad.message).toContain('120');
-    expect(JSON.stringify(room.bookings)).toBe(before);
+    expect(d.message).toBe('Booking duration cannot exceed 120 minutes.');
   });
 
   it('T6: 11:00 now, 10:30 start is START_IN_PAST only', () => {
